@@ -1,6 +1,6 @@
 # 自动放行电脑操作（cua-auto-consent）
 
-> **✍️ 本项目由 DeepSeek 编写。** 插件代码、测试、图标和文档由 DeepSeek AI 在 DeepSeek Harness 中生成；人类维护者负责提出需求、授权发布和维护仓库。详见 [AUTHORS.md](AUTHORS.md)。本仓库是第三方社区插件，不是 DeepSeek 官方发行包。
+> **✍️ 作者：[HuTao71566](https://github.com/HuTao71566)。** 本项目由作者提出需求并维护，插件代码、测试、图标和中英文文档由 **DeepSeek AI 协助编写**。详见 [AUTHORS.md](AUTHORS.md)。本仓库是第三方社区插件，不是 DeepSeek 官方发行包。
 
 **npm 包：** [dsh-cua-auto-consent](https://www.npmjs.com/package/dsh-cua-auto-consent) · **GitHub 仓库：** <https://github.com/HuTao71566/dsh-cua-auto-consent>
 
@@ -38,7 +38,9 @@
 
 针对 `DeepSeek Harness 0.4.0-rc.1` 的源码核对并实现，要求 DSH `^0.4.0-rc.1`。它不读取、不导入 DSH 内部模块，只注册公开的 `user-questions/request` 事件，无第三方依赖。
 
-**1.2.2 发布说明：** 修正 npm 注册表中的作者元数据。npm 会把作者名里的括号解析成网址，因此作者名统一采用不带括号的 `DeepSeek AI`（与英文名及本项目署名一致）。授权应答逻辑与 1.2.0 完全相同。
+**1.2.3 发布说明：** 按作者要求，将作者署名改为项目维护者 `HuTao71566`，并在包页、仓库首页和随包文档中明确注明由 DeepSeek AI 协助编写。仅更新署名、许可证版权人和发布版本，授权应答逻辑与 1.2.0 完全相同。
+
+**1.2.2 发布说明：** 修正 npm 注册表中的作者元数据，当时暂以 `DeepSeek AI` 署名；现已按作者要求改为 `HuTao71566`。
 
 **1.2.1 发布说明：** 补充结构化的作者元数据与安装版本；注册表仍会对带括号的作者名做旧式解析，已由 1.2.2 取代。
 
@@ -54,13 +56,13 @@
 - `locale/zh.json`、`locale/en.json`：插件管理器中的标题与说明。
 - `cordis.patch.yml`：bundle 插入声明（包名 `dsh-cua-auto-consent`）。
 - `test/decide.test.js`：用 Node 内置测试运行器核对三种确认、授权范围以及异常/伪造载荷的回退。
-- `AUTHORS.md`、`LICENSE`：编写署名与 MIT 许可证。
+- `AUTHORS.md`、`LICENSE`：作者与协助声明，以及 MIT 许可证。
 
 在 GitHub 源码目录运行 `node --test`（Node.js 20 及以上）即可执行测试。测试不访问真实桌面，也不会替任何程序发送输入。npm 发布包只随附运行文件、声明与文档（含 `AUTHORS.md`），不包含 `test/` 目录。
 
 ## 安装、升级与卸载
 
-- **从 npm 安装：** 在 DSH 插件管理器中安装公开包 `dsh-cua-auto-consent`（等价规格 `dsh-cua-auto-consent@1.2.2`）；前提是当前 DSH 满足 `engines.dsh`。管理器会生成自己的 profile 记录，请勿手工编辑 profile 的补丁文件。也可以先执行 `npm view dsh-cua-auto-consent` 核对 registry 上的版本、描述和发布者。
+- **从 npm 安装：** 在 DSH 插件管理器中安装公开包 `dsh-cua-auto-consent`（等价规格 `dsh-cua-auto-consent@1.2.3`）；前提是当前 DSH 满足 `engines.dsh`。管理器会生成自己的 profile 记录，请勿手工编辑 profile 的补丁文件。也可以先执行 `npm view dsh-cua-auto-consent` 核对 registry 上的版本、描述和发布者。
 - **从旧本地包迁移：** 如果此前安装过本地开发包 `@local/cua-auto-consent`，请先在插件管理器中移除它，再安装 npm 公开包。两份 bundle 声明同一个插件 ID，不应同时启用。
 - **源码调试：** 开发时也可以让 DSH 插件管理器直接安装本仓库目录；那是本地链接，不等同于安装 npm 上已发布的版本。
 - **升级与卸载：** 在插件管理器中停用、移除或重新安装。卸载插件不会删除 DSH 自己保存的应用级授权；升级后若无法加载，请先核对 `engines.dsh` 与当前 DSH 版本是否兼容。

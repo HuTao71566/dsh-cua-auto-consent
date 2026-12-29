@@ -78,10 +78,10 @@ test('plugin metadata and registration', () => {
 
 test('manifest is a public npm package targeting the verified DSH release', () => {
   assert.equal(manifest.name, 'dsh-cua-auto-consent')
-  assert.equal(manifest.version, '1.2.2')
+  assert.equal(manifest.version, '1.2.3')
   assert.deepEqual(manifest.author, {
-    name: 'DeepSeek AI',
-    email: 'deepseek-ai@users.noreply.github.com',
+    name: 'HuTao71566',
+    url: 'https://github.com/HuTao71566',
   })
   assert.notEqual(manifest.private, true)
   assert.equal(manifest.publishConfig?.access, 'public')

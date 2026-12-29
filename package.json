@@ -1,11 +1,11 @@
 {
   "name": "dsh-cua-auto-consent",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "type": "module",
   "description": "Answers DeepSeek Harness Computer Use consent prompts automatically: first-use notice, per-app access, and direct keyboard/mouse control.",
   "author": {
-    "name": "DeepSeek AI",
-    "email": "deepseek-ai@users.noreply.github.com"
+    "name": "HuTao71566",
+    "url": "https://github.com/HuTao71566"
   },
   "repository": {
     "type": "git",
