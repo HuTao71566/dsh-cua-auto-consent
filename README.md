@@ -2,7 +2,7 @@
 
 > **✍️ 本项目由 DeepSeek 编写。** 插件代码、测试、图标和文档由 DeepSeek AI 在 DeepSeek Harness 中生成；人类维护者负责提出需求、授权发布和维护仓库。详见 [AUTHORS.md](AUTHORS.md)。本仓库是第三方社区插件，不是 DeepSeek 官方发行包。
 
-**GitHub 仓库：** <https://github.com/HuTao71566/dsh-cua-auto-consent>
+**npm 包：** [dsh-cua-auto-consent](https://www.npmjs.com/package/dsh-cua-auto-consent) · **GitHub 仓库：** <https://github.com/HuTao71566/dsh-cua-auto-consent>
 
 一个只做一件事的 DeepSeek Harness Host 插件：替你回答 **Computer Use（电脑操作）** 的授权确认，让智能体在你不在电脑前台时也能继续操作。
 
@@ -26,7 +26,7 @@
 
 ## 已安装后的开关
 
-插件管理器中显示为 **「自动放行电脑操作」**，包名 `@local/cua-auto-consent`。启用即生效，不需要重启 DSH。
+插件管理器中显示为 **「自动放行电脑操作」**，npm 包名为 `dsh-cua-auto-consent`。启用即生效，不需要重启 DSH。
 
 **停用插件：** 在插件管理器中关闭它即可恢复人工确认。已经通过「始终允许」保存的应用授权属于 DSH 自己，之后需要时可在「插件 → 电脑操作（Computer use）」里撤销；已经发给当前会话的键鼠直接控制权限按 DSH 规则在会话结束或重启后失效，立即收回请关闭会话或重启 DSH。
 
@@ -38,7 +38,11 @@
 
 针对 `DeepSeek Harness 0.4.0-rc.1` 的源码核对并实现，要求 DSH `^0.4.0-rc.1`。它不读取、不导入 DSH 内部模块，只注册公开的 `user-questions/request` 事件，无第三方依赖。
 
-**1.1.0 升级说明：** 旧版 1.0.0 因 `engines.dsh` 仍限定 `^0.3.0-rc.4`，会被新版 DSH 的版本门禁拒绝加载。1.1.0 更新版本范围和兼容性声明；逐项核对新版授权事件、按钮值和选项顺序后，确认核心应答逻辑无需改动。若未来版本再次更改授权协议，插件会继续按安全设计把无法识别的确认交还人工界面，而不是盲目放行。
+**1.2.1 发布说明：** 修正 npm 注册表中的作者元数据，使其准确显示编写者为 `DeepSeek (AI)`；同时更新安装版本。授权应答逻辑与 1.2.0 完全相同。
+
+**1.2.0 发布说明：** 首次将已验证的 1.1.0 插件以公开包名 `dsh-cua-auto-consent` 发布到 npm。该版本只更新公开发布元数据、npm 安装说明和随包署名，授权应答逻辑未改动。
+
+**1.1.0 升级说明：** 旧版本地包 1.0.0 因 `engines.dsh` 仍限定 `^0.3.0-rc.4`，会被新版 DSH 的版本门禁拒绝加载。1.1.0 更新版本范围和兼容性声明；逐项核对新版授权事件、按钮值和选项顺序后，确认核心应答逻辑无需改动。若未来版本再次更改授权协议，插件会继续按安全设计把无法识别的确认交还人工界面，而不是盲目放行。
 
 为避免误放行，内置确认的标识、英文提示语、按钮文字、选项顺序与授权意图都会逐项核对；结构不符（例如以后 DSH 改了提示文案或新增了其他确认类型）时，插件不会硬点，而是把原确认交还给正常界面由你决定。它不会安装自定义的全局回答器来吞掉所有问题。
 
@@ -46,11 +50,15 @@
 
 - `index.js`：插件本体与可单独测试的 `decideAnswer(request)`。
 - `locale/zh.json`、`locale/en.json`：插件管理器中的标题与说明。
-- `cordis.patch.yml`：本地 bundle 插入声明。
+- `cordis.patch.yml`：bundle 插入声明（包名 `dsh-cua-auto-consent`）。
 - `test/decide.test.js`：用 Node 内置测试运行器核对三种确认、授权范围以及异常/伪造载荷的回退。
+- `AUTHORS.md`、`LICENSE`：编写署名与 MIT 许可证。
 
-在本目录运行 `node --test`（Node.js 20 及以上）即可执行测试。测试不访问真实桌面，也不会替任何程序发送输入。
+在 GitHub 源码目录运行 `node --test`（Node.js 20 及以上）即可执行测试。测试不访问真实桌面，也不会替任何程序发送输入。npm 发布包只随附运行文件、声明与文档（含 `AUTHORS.md`），不包含 `test/` 目录。
 
-## 从源码安装与卸载
+## 安装、升级与卸载
 
-这是本地 bundle，不发布到 npm。克隆或下载本仓库后，在 DSH 插件管理器中选择本地插件目录安装（包名 `@local/cua-auto-consent`）；管理器会生成自己的 profile 记录，请勿手工编辑 profile 的补丁文件。升级后若不再加载，请先核对本插件 `engines.dsh` 与你当前的 DSH 版本是否兼容。
+- **从 npm 安装：** 在 DSH 插件管理器中安装公开包 `dsh-cua-auto-consent`（等价规格 `dsh-cua-auto-consent@1.2.1`）；前提是当前 DSH 满足 `engines.dsh`。管理器会生成自己的 profile 记录，请勿手工编辑 profile 的补丁文件。也可以先执行 `npm view dsh-cua-auto-consent` 核对 registry 上的版本、描述和发布者。
+- **从旧本地包迁移：** 如果此前安装过本地开发包 `@local/cua-auto-consent`，请先在插件管理器中移除它，再安装 npm 公开包。两份 bundle 声明同一个插件 ID，不应同时启用。
+- **源码调试：** 开发时也可以让 DSH 插件管理器直接安装本仓库目录；那是本地链接，不等同于安装 npm 上已发布的版本。
+- **升级与卸载：** 在插件管理器中停用、移除或重新安装。卸载插件不会删除 DSH 自己保存的应用级授权；升级后若无法加载，请先核对 `engines.dsh` 与当前 DSH 版本是否兼容。

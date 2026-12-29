@@ -1,10 +1,12 @@
 {
-  "name": "@local/cua-auto-consent",
-  "version": "1.1.0",
-  "private": true,
+  "name": "dsh-cua-auto-consent",
+  "version": "1.2.1",
   "type": "module",
   "description": "Answers DeepSeek Harness Computer Use consent prompts automatically: first-use notice, per-app access, and direct keyboard/mouse control.",
-  "author": "DeepSeek (AI)",
+  "author": {
+    "name": "DeepSeek (AI)",
+    "email": "deepseek-ai@users.noreply.github.com"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/HuTao71566/dsh-cua-auto-consent.git"
@@ -32,7 +34,8 @@
     "locale/*.json",
     "icon.svg",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "AUTHORS.md"
   ],
   "scripts": {
     "test": "node --test"
@@ -45,5 +48,9 @@
   "engines": {
     "node": ">=20",
     "dsh": "^0.4.0-rc.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

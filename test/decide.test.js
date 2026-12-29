@@ -76,9 +76,19 @@ test('plugin metadata and registration', () => {
   assert.equal(listeners[0][2]?.prepend, true)
 })
 
-test('manifest targets the DSH release whose consent contract is verified', () => {
-  assert.equal(manifest.version, '1.1.0')
+test('manifest is a public npm package targeting the verified DSH release', () => {
+  assert.equal(manifest.name, 'dsh-cua-auto-consent')
+  assert.equal(manifest.version, '1.2.1')
+  assert.deepEqual(manifest.author, {
+    name: 'DeepSeek (AI)',
+    email: 'deepseek-ai@users.noreply.github.com',
+  })
+  assert.notEqual(manifest.private, true)
+  assert.equal(manifest.publishConfig?.access, 'public')
+  assert.equal(manifest.publishConfig?.registry, 'https://registry.npmjs.org/')
   assert.equal(manifest.engines.dsh, '^0.4.0-rc.1')
+  const patch = readFileSync(new URL('../cordis.patch.yml', import.meta.url), 'utf8')
+  assert.match(patch, /id: cua-auto-consent\r?\n\s+name: 'dsh-cua-auto-consent'/)
 })
 
 test('app access: chooses the offered persistent grant', () => {
