@@ -1,0 +1,49 @@
+{
+  "name": "@local/cua-auto-consent",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Answers DeepSeek Harness Computer Use consent prompts automatically: first-use notice, per-app access, and direct keyboard/mouse control.",
+  "author": "DeepSeek (AI)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HuTao71566/dsh-cua-auto-consent.git"
+  },
+  "homepage": "https://github.com/HuTao71566/dsh-cua-auto-consent#readme",
+  "bugs": {
+    "url": "https://github.com/HuTao71566/dsh-cua-auto-consent/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "computer-use",
+    "consent"
+  ],
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.4.0-rc.1"
+  }
+}
